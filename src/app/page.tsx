@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { WeatherData } from "@/types/Weather";
+import { WeatherBackground } from "@/components/WeatherBackground";
 
 const CITY = "Newcastle upon Tyne";
 
@@ -74,8 +75,8 @@ export default function Home() {
   const sunset = formatCityTime(data.city.sunset, data.city.timezone);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden font-sans text-white">
-      {/* Foggy skyline backdrop, full-bleed */}
+    <main className="relative min-h-screen w-full overflow-hidden font-sans text-white">
+      <WeatherBackground />
       <div className="fixed inset-0 -z-10 bg-gradient-to-b from-[#9aa1ab] via-[#a9b0b9] to-[#c4cad2]" />
       <svg
         className="fixed inset-0 -z-10 h-full w-full opacity-25 blur-md"
@@ -142,28 +143,28 @@ export default function Home() {
       {/* Simple detail strip, gives the page more of a "site" feel below the fold */}
       <section className="mx-auto w-full max-w-6xl px-8 pb-24 sm:px-12">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
             <p className="text-sm font-medium opacity-80">Feels like</p>
             <p className="mt-1 text-3xl font-bold">
               {Math.round(current.main.feels_like)}°C
             </p>
           </div>
-          <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
             <p className="text-sm font-medium opacity-80">Humidity</p>
             <p className="mt-1 text-3xl font-bold">{current.main.humidity}%</p>
           </div>
-          <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
             <p className="text-sm font-medium opacity-80">Wind</p>
             <p className="mt-1 text-3xl font-bold">
               {Math.round(current.wind.speed)} m/s
             </p>
           </div>
-          <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
             <p className="text-sm font-medium opacity-80">Cloud cover</p>
             <p className="mt-1 text-3xl font-bold">{current.clouds.all}%</p>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
