@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchWeather } from "@/lib/weather";
 import useLocalStorage from "@/hooks/useLocalStorage";
+import { CitySearch } from "@/components/CitySearch";
+import { formatDate } from "@/lib/date";
 
 // Formats a unix timestamp (city-local, already offset by city.timezone) as HH:MM
 function formatCityTime(unixSeconds: number, timezoneOffsetSeconds: number) {
@@ -44,8 +46,12 @@ export function WeatherDashboard() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-400 text-white">
-        Loading...
+      <div className="flex min-h-screen items-center justify-center bg-zinc-400">
+        <div
+          role="status"
+          aria-label="Loading"
+          className="h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-white"
+        />
       </div>
     );
   }
@@ -62,8 +68,6 @@ export function WeatherDashboard() {
   const mainLabel = current.weather[0]?.main ?? "";
   const description = current.weather[0]?.description ?? "";
   const temp = Math.round(current.main.temp);
-  const sunrise = formatCityTime(data.city.sunrise, data.city.timezone);
-  const sunset = formatCityTime(data.city.sunset, data.city.timezone);
   // Get next 8 intervals (24 hours as they are 3h apart)
   const hourlyForecast = data.list.slice(0, 8);
 
@@ -100,36 +104,16 @@ export function WeatherDashboard() {
       </svg>
       {/* Site header */}
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-8 pt-8 sm:px-12">
-        <span className="text-lg font-bold tracking-tight drop-shadow-sm">
-          Weathernow
-        </span>
-        <nav className="hidden gap-8 text-sm font-medium sm:flex">
-          <a className="opacity-80 hover:opacity-100" href="#">
-            Today
-          </a>
-          <a className="opacity-80 hover:opacity-100" href="#">
-            Forecast
-          </a>
-          <a className="opacity-80 hover:opacity-100" href="#">
-            Maps
-          </a>
-        </nav>
+        <CitySearch onSelect={setCity} />
       </header>
       {/* Hero content */}
-      <main className="mx-auto flex w-full max-w-6xl flex-col px-8 py-16 sm:px-12 sm:py-24">
-        <h1 className="max-w-3xl text-6xl font-extrabold leading-[1.05] tracking-tight drop-shadow-sm sm:text-7xl">
+      <main className="mx-auto flex w-full max-w-6xl flex-col px-8 pt-6 pb-16 sm:px-12 sm:pt-8 sm:pb-24">
+        <h1 className="text-3xl font-bold tracking-tight drop-shadow-sm sm:text-4xl">
           {data.city.name}
         </h1>
-
-        <div className="mt-12 flex flex-wrap items-start justify-between gap-6">
-          <span className="text-2xl font-semibold drop-shadow-sm">Today</span>
-          <div className="flex items-center gap-2 text-lg font-medium drop-shadow-sm">
-            <span>🌤️</span>
-            <span>
-              {sunrise} {sunset}
-            </span>
-          </div>
-        </div>
+        <p className="mt-1 text-sm font-medium text-white/60 drop-shadow-sm">
+          {formatDate()}
+        </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <SmallWeatherBadge id={conditionId} />
@@ -176,7 +160,7 @@ export function WeatherDashboard() {
         <h2 className="mb-4 text-xl font-semibold drop-shadow-sm">
           Hourly Forecast
         </h2>
-        <div className="flex justify-between gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {hourlyForecast.map((item) => (
             <div
               data-testid="hourly-item"

@@ -59,17 +59,17 @@ describe("homepage test", () => {
     jest.resetAllMocks();
   });
 
-  it("shows a loading state", () => {
-    mockedUseQuery.mockReturnValue({
-      data: undefined,
-      isLoading: true,
-      error: null,
-    });
-
-    render(<Home />);
-
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+it("shows a loading state", () => {
+  mockedUseQuery.mockReturnValue({
+    data: undefined,
+    isLoading: true,
+    error: null,
   });
+
+  render(<Home />);
+
+  expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
+});
 
   it("shows an error state", () => {
     mockedUseQuery.mockReturnValue({
