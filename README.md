@@ -1,8 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Weather Dashboard
+
+## About
+
+A simple weather app that lets users search for and view current weather information for a city anywhere in the world.
+
+Note: The API key is included for convenience so the project runs immediately, in a production app I wouldn't commit environment variables.
+
+**Features**:
+* Users can search for and view current weather of a selected city.
+* Fetch current weather/forecast data from a public weather API.
+* View hourly forecast.
 
 ## Getting Started
 
-First, run the development server:
+If you would like to run the app yourself you can follow these steps:
+
+1\. Clone the project, to do this run the following commands
+```bash
+git clone https://github.com/OfficialGDog/nextjs-weather
+cd nextjs-weather
+npm install
+```
+
+2\. Start the application
+```bash
+npm run dev
+```
+
+3\. *Optional* run the unit tests
+```bash
+npm test
+```
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+Alternatively, you can start the development server with any of the following:
 
 ```bash
 npm run dev
