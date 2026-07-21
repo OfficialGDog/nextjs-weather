@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { useQuery } from "@tanstack/react-query";
 import Home from "./page";
 import type { WeatherData } from "@/types/Weather";
@@ -99,17 +99,22 @@ describe("homepage test", () => {
     expect(screen.getByText("Clouds, few clouds")).toBeInTheDocument();
   });
 
-  it("renders the detail strip stats", () => {
+  it("renders the hourly forecast", () => {
+    const data = mockWeatherData();
     mockedUseQuery.mockReturnValue({
-      data: mockWeatherData(),
+      data,
       isLoading: false,
       error: null,
     });
 
     render(<Home />);
 
-    expect(screen.getByText("Feels like")).toBeInTheDocument();
-    expect(screen.getByText("7°C")).toBeInTheDocument();
-    expect(screen.getByText("80%")).toBeInTheDocument();
+    expect(screen.getByText("Hourly Forecast")).toBeInTheDocument();
+    const hourlyItems = screen.getAllByTestId("hourly-item");
+
+    const firstItem = data.list[0];
+    const expectedTemp = `${Math.round(firstItem.main.temp)}°`;
+    expect(within(hourlyItems[0]).getByText(expectedTemp)).toBeInTheDocument();
+
   });
 });
